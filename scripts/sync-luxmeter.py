@@ -5,7 +5,7 @@ Published as unlisted, self-contained pages (not blog posts):
 
     /luxmeter/          iPhone lux, blue light and melanopic meter: feasibility notes
     /luxmeter/phase0/   camera test rounds for the first tester (iPhone 17 Pro)
-    /luxmeter/16pro/    full camera test for the iPhone 16 Pro tester
+    /luxmeter/16pro/    camera test rounds for the iPhone 16 Pro tester
 
 To update after editing either page:
 

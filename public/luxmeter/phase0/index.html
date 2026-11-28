@@ -106,7 +106,7 @@
   <h3>Update the app</h3>
   <ol class="steps">
     <li><label><input type="checkbox" data-id="i1"><span>Open <strong>TestFlight</strong> on the iPhone and tap <span class="ui">Update</span> next to <strong>EyeLux</strong>.</span></label></li>
-    <li><label><input type="checkbox" data-id="i2"><span>Open it, scroll to the <strong>Camera</strong> section and check it says <span class="type">App 0.1 (3)</span>.</span></label></li>
+    <li><label><input type="checkbox" data-id="i2"><span>Open it, scroll to the <strong>Camera</strong> section and check it says <span class="type">App 0.1 (4)</span>.</span></label></li>
   </ol>
   <p class="pass">Your round 2 results are kept: the app moves the old file aside and starts a fresh one. Please don't tap Clear: it would also delete the three photo files I'm asking for at the end.</p>
 </div>
@@ -124,6 +124,7 @@
 <dl class="uilist">
   <dt><strong>HDR</strong></dt><dd>When a bright light is in view, <span class="ui">No clip</span> now takes two or three pictures at different exposures and combines them: the bulb from the short one, the room from the long one. It happens by itself; the screen stays black for up to about 15 seconds, and the result line then says <span class="type">HDR 3 frames</span>.</dd>
   <dt><span class="ui">Linearity sweep</span></dt><dd>Stops with <span class="type">Too bright for the sweep</span> if the scene is too bright to give exact results.</dd>
+  <dt><strong>Fix</strong></dt><dd>No clip could fail with "Cannot Record" when it came straight after a Manual shot, which is probably why one dark shot was missing last time. Version 4 fixes that.</dd>
   <dt><strong>Camera section</strong></dt><dd>After a sweep it shows a line starting <span class="type">Raw follows ISO up to</span>. The app keeps that number and uses it for the dark and lamp checks, so do check A first.</dd>
 </dl>
 <p class="note"><strong>Leave the switches as they are:</strong> "Black screen while measuring" on, "Save DNG files" off.</p>
@@ -160,6 +161,7 @@
     <li><label><input type="checkbox" data-id="c2"><span>Lean the iPhone against books exactly <strong>1 m</strong> from the bulb, measured to the camera, rear camera facing the lamp. Choose <span class="ui">Ultra wide</span> and <span class="ui">No clip</span>, type <span class="type">1 m</span>, tap <span class="ui">Capture</span>.</span></label></li>
     <li><label><input type="checkbox" data-id="c3"><span>Move the iPhone straight back to exactly <strong>2 m</strong>, still facing the lamp. Type <span class="type">2 m</span>, tap <span class="ui">Capture</span>.</span></label></li>
     <li><label><input type="checkbox" data-id="c4"><span>Choose <span class="ui">Main</span>, capture at <strong>2 m</strong> (<span class="type">2 m</span>), then move back to <strong>1 m</strong> (<span class="type">1 m</span>) and capture again.</span></label></li>
+    <li><label><input type="checkbox" data-id="c5"><span>Leave the iPhone where it is and switch the lamp off. Type <span class="type">lamp off</span> and tap <span class="ui">Capture</span> (still Main, No clip). Then choose <span class="ui">Ultra wide</span> and capture <span class="type">lamp off</span> again. This measures any light left in the room, so I can subtract it.</span></label></li>
   </ol>
   <p class="pass">Each result line should mention <span class="type">HDR</span>. If one says BURNT OUT, capture again once; if it still does, carry on.</p>
 </div>
@@ -168,7 +170,7 @@
 <div class="card">
   <ol class="steps">
     <li><label><input type="checkbox" data-id="s1"><span>Tap <span class="ui">Export CSV</span> at the bottom of the app, choose <strong>Mail</strong> (or Messages), and send it to me.</span></label></li>
-    <li><label><input type="checkbox" data-id="s2"><span>The three photo files from last time's paper check: open the <strong>Files</strong> app › <strong>Browse</strong> › <strong>On My iPhone</strong> › <strong>EyeLux</strong>. Tap <span class="ui">Select</span> and choose the three <span class="type">.dng</span> files whose names start with <span class="type">20261125-11</span>, then Share › Mail. Mail offers <strong>Mail Drop</strong> for large files; say yes.</span></label></li>
+    <li><label><input type="checkbox" data-id="s2"><span>The three photo files from last time's paper check: open the <strong>Files</strong> app › <strong>Browse</strong> › <strong>On My iPhone</strong> › <strong>EyeLux</strong>. Tap <span class="ui">Select</span>, choose the three <span class="type">.dng</span> files whose names start with <span class="type">20261125-11</span>, tap <span class="ui">⋯</span> (bottom right) › <strong>Compress</strong>. Then share the <span class="type">Archive.zip</span> it makes via Mail, and say yes to <strong>Mail Drop</strong>. Sent without zipping, Mail turns them into small previews.</span></label></li>
   </ol>
   <p class="pass">They show how the light falls off towards the picture corners in two dimensions; the numbers I have so far only give the average by distance from the centre.</p>
 </div>
@@ -183,7 +185,7 @@
 
 <div class="toolbar"><button class="reset" type="button" id="reset">Clear all ticks</button></div>
 
-<footer>EyeLux test build 0.1 (3), Phase 0 round 3. These checks use only the iPhone; the comparison with a lux meter comes later. Background: <a href="/luxmeter/" style="color:var(--accent)">the feasibility study</a>.</footer>
+<footer>EyeLux test build 0.1 (4), Phase 0 round 3. These checks use only the iPhone; the comparison with a lux meter comes later. Background: <a href="/luxmeter/" style="color:var(--accent)">the feasibility study</a>.</footer>
 </main>
 <script>
   (function () {
