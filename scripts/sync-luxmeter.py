@@ -6,6 +6,7 @@ Published as unlisted, self-contained pages (not blog posts):
     /luxmeter/          iPhone lux, blue light and melanopic meter: feasibility notes
     /luxmeter/phase0/   camera test rounds for the first tester (iPhone 17 Pro)
     /luxmeter/16pro/    camera test rounds for the iPhone 16 Pro tester
+    /luxmeter/test/     install page for new testers (the test itself is guided in the app)
 
 To update after editing either page:
 
@@ -24,6 +25,7 @@ PAGES = {
     "luxmeter-exploration.html": "index.html",
     "phase0-instructions.html": "phase0/index.html",
     "phase0-16pro.html": "16pro/index.html",
+    "phase0-full-test.html": "test/index.html",
 }
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n'
 
