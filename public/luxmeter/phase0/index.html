@@ -106,12 +106,15 @@
 <h2>Update the app</h2>
 <div class="card">
   <ol>
-    <li>Open <strong>TestFlight</strong> on the iPhone and tap <span class="ui">Update</span> next to EyeLux.</li>
-    <li>Open EyeLux. Tap <span class="ui">Allow While Using App</span> when it asks for your location: it only tells the app when the sun sets where you are, and is never stored or sent.</li>
-    <li>The first screen says <span class="type">App 0.1 (5)</span> at the bottom.</li>
+    <li>Open <strong>TestFlight</strong> on the iPhone and tap <span class="ui">Update</span> next to EyeLux. TestFlight shows the version as <span class="type">0.2 (6)</span>. Still on <span class="type">0.1 (5)</span>? That works too: it opens straight on the test, with no ⋯ to look for.</li>
+    <li>Open EyeLux. It now opens on <strong>Measure</strong>, the first version of the lux reading itself. That isn't part of this test.</li>
+    <li>Tap <span class="ui">⋯</span> at the top right and choose <span class="ui">Camera test (Phase 0)</span>. The app remembers this, so it opens on the test next time.</li>
+    <li>Tap <span class="ui">Allow While Using App</span> if it asks for your location: it only tells the app when the sun sets where you are, and is never stored or sent.</li>
   </ol>
-  <p class="pass">Your earlier results stay in the app and go along with the new ones.</p>
+  <p class="pass">Your earlier results stay in the app and go along with the new ones. If you had already started the test with the previous version, it carries on where you left off.</p>
 </div>
+
+<div class="note"><strong>Curious about Measure?</strong> Try it any time: hold the iPhone upright at eye height and tap <span class="ui">Measure</span>. Until it's been calibrated with a lux meter its numbers can be up to 2× off, and it says so.</div>
 
 <h2>What you need</h2>
 <div class="card">
@@ -143,7 +146,7 @@
   <li><strong>Apple's Camera app opened:</strong> the camera button on the side was pressed. Go back to EyeLux and repeat the step.</li>
 </ul>
 
-<footer>EyeLux test build 0.1 (5), Phase 0 round 3, guided. These checks use only the iPhone; the comparison with a lux meter comes later. Background: <a href="/luxmeter/" style="color:var(--accent)">the feasibility study</a>.</footer>
+<footer>EyeLux test build 0.2 (6), Phase 0 round 3, guided (⋯ › Camera test). These checks use only the iPhone; the comparison with a lux meter comes later. Background: <a href="/luxmeter/" style="color:var(--accent)">the feasibility study</a>.</footer>
 </main>
 </body>
 </html>

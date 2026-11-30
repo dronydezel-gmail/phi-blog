@@ -98,7 +98,7 @@
 </header>
 
 <div class="callout">
-  <p><strong>Thank you for helping.</strong> EyeLux is an app that will measure how much light reaches your eyes, in lux, using only the iPhone's camera. Before it can do that, I need to know how the cameras behave when the app reads their raw sensor data. That's what this test checks. It doesn't measure lux yet.</p>
+  <p><strong>Thank you for helping.</strong> EyeLux is an app that will measure how much light reaches your eyes, in lux, using only the iPhone's camera. Before it can do that, I need to know how the cameras behave when the app reads their raw sensor data. That's what this test checks; the test itself doesn't measure lux.</p>
   <p>This page only covers installing the app. <strong>The instructions are in the app itself</strong>, one step per screen, so you don't need this page open while you test.</p>
 </div>
 
@@ -108,8 +108,10 @@
     <li>On the iPhone, open the TestFlight invitation (an email from TestFlight, or the link I sent you) and tap <span class="ui">View in TestFlight</span>.</li>
     <li>If the App Store opens instead, install <strong>TestFlight</strong> (free, made by Apple), then go back to the invitation and tap it again.</li>
     <li>In TestFlight, tap <span class="ui">Accept</span>, then <span class="ui">Install</span>. The app is called <strong>EyeLux</strong>.</li>
-    <li>Open EyeLux. Tap <span class="ui">Allow</span> when it asks for the camera, and <span class="ui">Allow While Using App</span> when it asks for your location. The location only tells the app when the sun sets where you are; it's never stored or sent.</li>
-    <li>The first screen says <span class="type">App 0.1 (5)</span> at the bottom.</li>
+    <li>Open EyeLux and tap <span class="ui">Allow</span> when it asks for the camera. It opens on <strong>Measure</strong>, the lux reading itself, which isn't part of this test.</li>
+    <li>Tap <span class="ui">⋯</span> at the top right and choose <span class="ui">Camera test (Phase 0)</span>. The app remembers this, so it opens on the test next time.</li>
+    <li>Tap <span class="ui">Allow While Using App</span> when it asks for your location. The location only tells the app when the sun sets where you are; it's never stored or sent.</li>
+    <li>The test's first screen says <span class="type">App 0.2 (6)</span>.</li>
   </ol>
 </div>
 
@@ -142,7 +144,7 @@
   <li><strong>Apple's Camera app opened:</strong> the camera button on the side was pressed. Go back to EyeLux and repeat the step.</li>
 </ul>
 
-<footer>EyeLux test build 0.1 (5), Phase 0, guided test. These checks use only the iPhone; the comparison with a lux meter comes later. Background: <a href="/luxmeter/" style="color:var(--accent)">the feasibility study</a>.</footer>
+<footer>EyeLux test build 0.2 (6), Phase 0, guided test (⋯ › Camera test). These checks use only the iPhone; the comparison with a lux meter comes later. Background: <a href="/luxmeter/" style="color:var(--accent)">the feasibility study</a>.</footer>
 </main>
 </body>
 </html>
