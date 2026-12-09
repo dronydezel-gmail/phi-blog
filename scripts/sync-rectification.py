@@ -1,11 +1,16 @@
 #!/usr/bin/env python3
 """Copy the blind rectification challenge page from the ratify project into the blog.
 
-Published as an unlisted, self-contained page (not a blog post):
+Published as unlisted, self-contained pages (not blog posts):
 
-    /rectification-challenge/   instructions for astrologers taking part in the blind challenge
+    /rectification-challenge/      instructions for astrologers taking part in the blind challenge
+    /rectification-challenge/t1/   the first tester's ten case sheets and answer sheet
 
-To update after editing the page:
+Each tester keeps their own page: a new tester gets a new file and a new entry in PAGES.
+Only the files named in PAGES are copied. The answer key and the scripts that build the case
+sheets stay in the ratify project and must never be copied here.
+
+To update after editing or rebuilding a page:
 
     cd /Users/bv/projects/my/phi/web
     python3 scripts/sync-rectification.py            # copy + add noindex
@@ -21,6 +26,7 @@ WEB = Path(__file__).resolve().parent.parent
 DEST = WEB / "public" / "rectification-challenge"
 PAGES = {
     "participant_instructions.html": "index.html",
+    "t1_cases.html": "t1/index.html",
 }
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n'
 

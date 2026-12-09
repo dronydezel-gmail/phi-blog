@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case Sheets, Tester 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+  /* Layout: one reading column on a cool paper ground; everything a participant
+     handles as data (case sheet, answer sheet) is set as a mono "sheet", like an ephemeris page. */
+  :root {
+    --paper: #f3f5f8;
+    --sheet: #ffffff;
+    --ink: #18202e;
+    --muted: #566074;
+    --rule: #d3dae4;
+    --accent: #274b8c;
+    --accent-soft: #e5ecf8;
+    --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #11151d;
+      --sheet: #19202c;
+      --ink: #e5e9f1;
+      --muted: #9ba6b9;
+      --rule: #2d3646;
+      --accent: #93b3ef;
+      --accent-soft: #1e2a41;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #11151d;
+    --sheet: #19202c;
+    --ink: #e5e9f1;
+    --muted: #9ba6b9;
+    --rule: #2d3646;
+    --accent: #93b3ef;
+    --accent-soft: #1e2a41;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+  section, header { display: flex; flex-direction: column; gap: 0.9rem; }
+  h1, h2, h3, p, ul, ol, dl, figure, table, pre { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2.3rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; font-weight: 600; }
+  .eyebrow {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lead { font-size: 1.14rem; line-height: 1.55; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.92rem; }
+  ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  strong { font-weight: 600; }
+
+  /* in short */
+  .brief {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.25rem 1.4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+  }
+  .brief div { display: flex; flex-direction: column; gap: 0.15rem; }
+  .brief dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brief dd { margin: 0; }
+
+  /* the one emphasised block: working blind */
+  .blind {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  /* sheets */
+  .sheet {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: var(--font-data);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sheet-head b { font-weight: 500; font-size: 0.98rem; }
+  .tag {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.05rem 0.45rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.2rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .scroll { overflow-x: auto; }
+  .sheet table { border-collapse: collapse; width: 100%; min-width: 30rem; }
+  .sheet th, .sheet td { text-align: left; padding: 0.28rem 1.1rem 0.28rem 0; vertical-align: top; }
+  .sheet th:first-child, .sheet td:first-child { padding-left: 1.1rem; }
+  .sheet th:nth-child(-n+3), .sheet td:nth-child(-n+3) { white-space: nowrap; }
+  .sheet thead th {
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-top: 0.7rem;
+    padding-bottom: 0.4rem;
+  }
+  .sheet tbody tr:first-child td { padding-top: 0.6rem; }
+  .sheet tbody tr:last-child td { padding-bottom: 0.8rem; }
+  figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; }
+
+  pre.sheet {
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--sheet);
+    background: var(--accent);
+    border: 0;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* scoring table */
+  .scores { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .scores th, .scores td { text-align: left; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .scores thead th { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .scores td:last-child, .scores th:last-child { padding-right: 0; white-space: nowrap; }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sheet);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+    margin-left: 0.4rem;
+    vertical-align: 0.08em;
+  }
+
+  .levels { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1rem; }
+  .levels dt { font-family: var(--font-data); font-weight: 500; color: var(--accent); }
+  .levels dd { margin: 0; }
+
+  .qa { display: flex; flex-direction: column; gap: 1.2rem; }
+  .qa div { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  footer { border-top: 1px solid var(--rule); padding-top: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    main { padding-top: 2rem; gap: 2.25rem; }
+    h1 { font-size: 1.85rem; }
+    .facts { grid-template-columns: 1fr; gap: 0 1rem; }
+    .facts dd { margin-bottom: 0.4rem; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    main { max-width: none; padding: 0; gap: 1.6rem; }
+    .copy-row { display: none; }
+    .sheet, .blind, .brief { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+
+  .caselist { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .caselist th, .caselist td { text-align: left; padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .caselist thead th { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .caselist td:nth-child(2) { font-family: var(--font-data); font-size: 0.92rem; white-space: nowrap; }
+  .caselist td:last-child, .caselist th:last-child { padding-right: 0; white-space: nowrap; }
+  a { color: var(--accent); text-underline-offset: 0.15em; }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 2px; }
+  .case { scroll-margin-top: 1rem; }
+  .sheets { display: flex; flex-direction: column; gap: 1.5rem; }
+  @media print { .case { break-before: page; } }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="eyebrow">Blind rectification challenge · Tester 1</p>
+    <h1>Your 10 case sheets</h1>
+    <p class="lead">Read the <a href="../">instructions</a> first. Then take the cases in the order listed here and send back one birth time for each.</p>
+  </header>
+
+  <section>
+    <h2>Your cases, in order</h2>
+    <div class="scroll">
+      <table class="caselist">
+        <thead>
+          <tr><th scope="col">No.</th><th scope="col">Case</th><th scope="col">Born</th><th scope="col">Window</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><a href="#c-964">C-964</a></td><td>9 July 1956, Concord, California, USA</td><td>10:00 to 14:00</td></tr>
+          <tr><td>2</td><td><a href="#c-140">C-140</a></td><td>28 December 1954, Mount Vernon, New York, USA</td><td>00:00 to 03:40</td></tr>
+          <tr><td>3</td><td><a href="#c-200">C-200</a></td><td>11 February 1969, Los Angeles, California, USA</td><td>19:20 to 23:20</td></tr>
+          <tr><td>4</td><td><a href="#c-456">C-456</a></td><td>18 February 1954, Englewood, New Jersey, USA</td><td>11:00 to 15:00</td></tr>
+          <tr><td>5</td><td><a href="#c-713">C-713</a></td><td>9 July 1964, San Francisco, California, USA</td><td>11:40 to 15:40</td></tr>
+          <tr><td>6</td><td><a href="#c-565">C-565</a></td><td>15 August 1972, Berkeley, California, USA</td><td>00:30 to 04:30</td></tr>
+          <tr><td>7</td><td><a href="#c-589">C-589</a></td><td>25 April 1940, Manhattan, New York, USA</td><td>07:40 to 11:40</td></tr>
+          <tr><td>8</td><td><a href="#c-875">C-875</a></td><td>6 May 1961, Lexington, Kentucky, USA</td><td>01:10 to 05:10</td></tr>
+          <tr><td>9</td><td><a href="#c-901">C-901</a></td><td>8 August 1937, Los Angeles, California, USA</td><td>16:20 to 20:20</td></tr>
+          <tr><td>10</td><td><a href="#c-858">C-858</a></td><td>26 September 1981, Saginaw, Michigan, USA</td><td>18:10 to 22:10</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>All times are local clock time at the birthplace. The offset from UTC on each sheet already includes summer time where it was in force.</li>
+      <li>The recorded birth time lies inside the window, and every minute of the window is equally likely. A window shorter than four hours has been cut at midnight, because the birth date itself is on the record.</li>
+      <li>Each event is marked day, month or year, according to how precisely its date is known. A date marked (premiere date), (release date) or (ceremony date) was set by a calendar.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Case sheets</h2>
+    <div class="sheets">
+  <section class="case" id="c-964">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-964</b><span class="muted">1 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>9 July 1956, Concord, California, USA (37°59′ N, 122°02′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−7</dd>
+        <dt>Window</dt><dd>10:00 to 14:00 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1977-11-24</td><td>day</td><td>birth of first child, a son</td></tr>
+              <tr><td>2</td><td>1978</td><td>year</td><td>first marriage</td></tr>
+              <tr><td>3</td><td>1979</td><td>year</td><td>moved to New York City (40°43′ N, 74°00′ W) for work</td></tr>
+              <tr><td>4</td><td>1980-11-27</td><td>day</td><td>first big break: leading role in a television series (premiere date)</td></tr>
+              <tr><td>5</td><td>1982</td><td>year</td><td>birth of second child, a daughter</td></tr>
+              <tr><td>6</td><td>1984-03-09</td><td>day</td><td>first hit film in a leading role (release date)</td></tr>
+              <tr><td>7</td><td>1987</td><td>year</td><td>divorce from first wife</td></tr>
+              <tr><td>8</td><td>1988-04-30</td><td>day</td><td>second marriage</td></tr>
+              <tr><td>9</td><td>1990-08-04</td><td>day</td><td>birth of third child, a son</td></tr>
+              <tr><td>10</td><td>1992</td><td>year</td><td>death of father</td></tr>
+              <tr><td>11</td><td>1994-03-21</td><td>day</td><td>won the top national film award for the first time (ceremony date)</td></tr>
+              <tr><td>12</td><td>1995-12-26</td><td>day</td><td>birth of fourth child, a son</td></tr>
+              <tr><td>13</td><td>2016-07</td><td>month</td><td>death of mother</td></tr>
+              <tr><td>14</td><td>2019-12-27</td><td>day</td><td>granted honorary citizenship of a second country</td></tr>
+              <tr><td>15</td><td>2020-03-11</td><td>day</td><td>diagnosed with COVID-19 while working abroad; short hospital stay</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-140">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-140</b><span class="muted">2 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>28 December 1954, Mount Vernon, New York, USA (40°55′ N, 73°50′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−5</dd>
+        <dt>Window</dt><dd>00:00 to 03:40 local time (cut at midnight)</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1977</td><td>year</td><td>graduated from university</td></tr>
+              <tr><td>2</td><td>1977</td><td>year</td><td>first professional screen role</td></tr>
+              <tr><td>3</td><td>1977</td><td>year</td><td>met future wife</td></tr>
+              <tr><td>4</td><td>1982-10-26</td><td>day</td><td>career break: regular role in a long-running television series (premiere date)</td></tr>
+              <tr><td>5</td><td>1983-06-25</td><td>day</td><td>marriage</td></tr>
+              <tr><td>6</td><td>1984-07-28</td><td>day</td><td>birth of first child, a son</td></tr>
+              <tr><td>7</td><td>1987-11-27</td><td>day</td><td>birth of second child, a daughter (sources disagree on the year, 1986 to 1988)</td></tr>
+              <tr><td>8</td><td>1990-03-26</td><td>day</td><td>won a top national film award for a supporting role (ceremony date)</td></tr>
+              <tr><td>9</td><td>1991</td><td>year</td><td>death of father</td></tr>
+              <tr><td>10</td><td>1991-04-10</td><td>day</td><td>birth of twins, a son and a daughter</td></tr>
+              <tr><td>11</td><td>1992</td><td>year</td><td>founded own production company</td></tr>
+              <tr><td>12</td><td>2002-03-24</td><td>day</td><td>won the top national film award for a leading role (ceremony date)</td></tr>
+              <tr><td>13</td><td>2021-06</td><td>month</td><td>death of mother</td></tr>
+              <tr><td>14</td><td>2024-12-21</td><td>day</td><td>baptised and licensed as a minister of his church</td></tr>
+              <tr><td>15</td><td>2025-01-04</td><td>day</td><td>received the country&#x27;s highest civilian honour</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-200">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-200</b><span class="muted">3 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>female</dd>
+        <dt>Born</dt><dd>11 February 1969, Los Angeles, California, USA (34°03′ N, 118°15′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−8</dd>
+        <dt>Window</dt><dd>19:20 to 23:20 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1988</td><td>year</td><td>first professional film role, a minor part</td></tr>
+              <tr><td>2</td><td>1989</td><td>year</td><td>moved back to Los Angeles (34°03′ N, 118°14′ W) for television work</td></tr>
+              <tr><td>3</td><td>1994-09-22</td><td>day</td><td>breakthrough: leading role in a television series (premiere date)</td></tr>
+              <tr><td>4</td><td>1998</td><td>year</td><td>met first husband</td></tr>
+              <tr><td>5</td><td>2000-07-29</td><td>day</td><td>first marriage</td></tr>
+              <tr><td>6</td><td>2002-09-22</td><td>day</td><td>won the top national television award (ceremony date)</td></tr>
+              <tr><td>7</td><td>2005-01-07</td><td>day</td><td>separation from first husband announced; divorce final later that year</td></tr>
+              <tr><td>8</td><td>2011-05</td><td>month</td><td>start of relationship with second husband</td></tr>
+              <tr><td>9</td><td>2012-02-22</td><td>day</td><td>public honour for her film work (ceremony date)</td></tr>
+              <tr><td>10</td><td>2012-08-10</td><td>day</td><td>engagement to second husband</td></tr>
+              <tr><td>11</td><td>2015-08-05</td><td>day</td><td>second marriage</td></tr>
+              <tr><td>12</td><td>2016-05-25</td><td>day</td><td>death of mother after a long illness</td></tr>
+              <tr><td>13</td><td>2017</td><td>year</td><td>separation from second husband, at the end of the year</td></tr>
+              <tr><td>14</td><td>2019-11-01</td><td>day</td><td>return to a leading television role, also as producer (premiere date)</td></tr>
+              <tr><td>15</td><td>2022-11-11</td><td>day</td><td>death of father</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-456">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-456</b><span class="muted">4 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>18 February 1954, Englewood, New Jersey, USA (40°54′ N, 73°58′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−5</dd>
+        <dt>Window</dt><dd>11:00 to 15:00 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1971</td><td>year</td><td>left school and moved to New York City (40°43′ N, 74°01′ W) to work</td></tr>
+              <tr><td>2</td><td>1975</td><td>year</td><td>religious conversion</td></tr>
+              <tr><td>3</td><td>1975-09-09</td><td>day</td><td>breakthrough: regular role in a television series (premiere date)</td></tr>
+              <tr><td>4</td><td>1977-03-27</td><td>day</td><td>death of partner, from cancer</td></tr>
+              <tr><td>5</td><td>1977-12-12</td><td>day</td><td>premiere of the film that made him an international star</td></tr>
+              <tr><td>6</td><td>1978-12</td><td>month</td><td>death of mother, from cancer</td></tr>
+              <tr><td>7</td><td>1991-09-12</td><td>day</td><td>marriage</td></tr>
+              <tr><td>8</td><td>1992-04-13</td><td>day</td><td>birth of first child, a son (sources give the 13th or the 14th)</td></tr>
+              <tr><td>9</td><td>1992-11-24</td><td>day</td><td>near-accident while piloting his own aircraft at night</td></tr>
+              <tr><td>10</td><td>1994-10-14</td><td>day</td><td>career revival: release of a highly successful film (release date)</td></tr>
+              <tr><td>11</td><td>1995</td><td>year</td><td>death of father</td></tr>
+              <tr><td>12</td><td>2000-04-03</td><td>day</td><td>birth of second child, a daughter</td></tr>
+              <tr><td>13</td><td>2000-05-12</td><td>day</td><td>release of a long-cherished film project that failed with critics and public (release date)</td></tr>
+              <tr><td>14</td><td>2010-11-23</td><td>day</td><td>birth of third child, a son</td></tr>
+              <tr><td>15</td><td>2020-07-12</td><td>day</td><td>death of wife, from cancer</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-713">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-713</b><span class="muted">5 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>female</dd>
+        <dt>Born</dt><dd>9 July 1964, San Francisco, California, USA (37°46′ N, 122°25′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−7</dd>
+        <dt>Window</dt><dd>11:40 to 15:40 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1980</td><td>year</td><td>legally emancipated as a minor, after juvenile detention and foster care</td></tr>
+              <tr><td>2</td><td>1988</td><td>year</td><td>moved to Los Angeles (34°03′ N, 118°14′ W) and formed a band</td></tr>
+              <tr><td>3</td><td>1989-07-23</td><td>day</td><td>first marriage, annulled the same year</td></tr>
+              <tr><td>4</td><td>1989-11</td><td>month</td><td>first public performance with her own band</td></tr>
+              <tr><td>5</td><td>1992-02-24</td><td>day</td><td>second marriage</td></tr>
+              <tr><td>6</td><td>1992-08-18</td><td>day</td><td>birth of only child, a daughter</td></tr>
+              <tr><td>7</td><td>1994-04-05</td><td>day</td><td>death of husband, by suicide</td></tr>
+              <tr><td>8</td><td>1994-04-12</td><td>day</td><td>release of her breakthrough album (release date)</td></tr>
+              <tr><td>9</td><td>2003-10-02</td><td>day</td><td>arrested and charged with drug offences; temporarily lost custody of her daughter</td></tr>
+              <tr><td>10</td><td>2005-09-16</td><td>day</td><td>sentenced to residential drug treatment for violating probation</td></tr>
+              <tr><td>11</td><td>2006-04-13</td><td>day</td><td>sold part of an inherited rights catalogue for a very large sum</td></tr>
+              <tr><td>12</td><td>2009-12-11</td><td>day</td><td>court gave temporary guardianship of her daughter to relatives</td></tr>
+              <tr><td>13</td><td>2019-10</td><td>month</td><td>moved abroad, to London (51°31′ N, 0°08′ W)</td></tr>
+              <tr><td>14</td><td>2020-08</td><td>month</td><td>hospitalised with a life-threatening illness; full recovery</td></tr>
+              <tr><td>15</td><td>2022-01-23</td><td>day</td><td>death of estranged father</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-565">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-565</b><span class="muted">6 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>15 August 1972, Berkeley, California, USA (37°52′ N, 122°16′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−7</dd>
+        <dt>Window</dt><dd>00:30 to 04:30 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1981-02</td><td>month</td><td>first professional acting work, as a child</td></tr>
+              <tr><td>2</td><td>1998-03-23</td><td>day</td><td>breakthrough: won a top national film award for writing (ceremony date)</td></tr>
+              <tr><td>3</td><td>2001-08-03</td><td>day</td><td>entered residential treatment for alcohol abuse for the first time</td></tr>
+              <tr><td>4</td><td>2002-07</td><td>month</td><td>start of a much-publicised relationship; engaged later that year</td></tr>
+              <tr><td>5</td><td>2003-08-01</td><td>day</td><td>release of a film that failed badly with critics and public (release date)</td></tr>
+              <tr><td>6</td><td>2004-01</td><td>month</td><td>engagement broken off, separation</td></tr>
+              <tr><td>7</td><td>2005-06-29</td><td>day</td><td>first marriage</td></tr>
+              <tr><td>8</td><td>2005-12-01</td><td>day</td><td>birth of first child, a daughter</td></tr>
+              <tr><td>9</td><td>2009-01-06</td><td>day</td><td>birth of second child</td></tr>
+              <tr><td>10</td><td>2012-02-27</td><td>day</td><td>birth of third child, a son</td></tr>
+              <tr><td>11</td><td>2013-02-24</td><td>day</td><td>a film he directed and starred in won the top national film award (ceremony date)</td></tr>
+              <tr><td>12</td><td>2015-06-30</td><td>day</td><td>separation from first wife announced</td></tr>
+              <tr><td>13</td><td>2018-08-22</td><td>day</td><td>entered residential treatment for alcohol addiction for the third time</td></tr>
+              <tr><td>14</td><td>2022-07-16</td><td>day</td><td>second marriage, to the partner of 2002 to 2004</td></tr>
+              <tr><td>15</td><td>2024-04-26</td><td>day</td><td>separation from second wife</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-589">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-589</b><span class="muted">7 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>25 April 1940, Manhattan, New York, USA (40°47′ N, 73°58′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−5</dd>
+        <dt>Window</dt><dd>07:40 to 11:40 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1961-01-07</td><td>day</td><td>arrested and held for three days; charges later dropped</td></tr>
+              <tr><td>2</td><td>1962</td><td>year</td><td>death of mother, aged 43</td></tr>
+              <tr><td>3</td><td>1968-01-17</td><td>day</td><td>first leading professional stage role (opening night)</td></tr>
+              <tr><td>4</td><td>1969-04-20</td><td>day</td><td>won the top national theatre award (ceremony date)</td></tr>
+              <tr><td>5</td><td>1972-03-14</td><td>day</td><td>premiere of the film that made him a star</td></tr>
+              <tr><td>6</td><td>1977</td><td>year</td><td>became sober after years of alcohol and pill abuse</td></tr>
+              <tr><td>7</td><td>1985-12</td><td>month</td><td>release of a film that failed; a four-year break from films followed</td></tr>
+              <tr><td>8</td><td>1989-10-16</td><td>day</td><td>birth of first child, a daughter</td></tr>
+              <tr><td>9</td><td>1993-03-29</td><td>day</td><td>won the top national film award for a leading role (ceremony date)</td></tr>
+              <tr><td>10</td><td>2001-01-25</td><td>day</td><td>birth of twins, a son and a daughter</td></tr>
+              <tr><td>11</td><td>2003</td><td>year</td><td>end of a long relationship, followed by a custody dispute</td></tr>
+              <tr><td>12</td><td>2005-01-12</td><td>day</td><td>death of father</td></tr>
+              <tr><td>13</td><td>2006-10-20</td><td>day</td><td>named for a national lifetime achievement award (announcement)</td></tr>
+              <tr><td>14</td><td>2020</td><td>year</td><td>nearly died of COVID-19</td></tr>
+              <tr><td>15</td><td>2023-06</td><td>month</td><td>birth of fourth child, a son</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-875">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-875</b><span class="muted">8 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>6 May 1961, Lexington, Kentucky, USA (37°59′ N, 84°29′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−5</dd>
+        <dt>Window</dt><dd>01:10 to 05:10 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1982</td><td>year</td><td>moved to Los Angeles (34°03′ N, 118°14′ W) to pursue an acting career</td></tr>
+              <tr><td>2</td><td>1989</td><td>year</td><td>first marriage</td></tr>
+              <tr><td>3</td><td>1993</td><td>year</td><td>divorce from first wife</td></tr>
+              <tr><td>4</td><td>1994-09-19</td><td>day</td><td>breakthrough after ten years of minor parts: leading role in a television series (premiere date)</td></tr>
+              <tr><td>5</td><td>1997-06-20</td><td>day</td><td>release of a big-budget film that failed with critics (release date)</td></tr>
+              <tr><td>6</td><td>2005</td><td>year</td><td>serious head and spinal injury at work, with lasting pain (most sources say 2005, some 2004)</td></tr>
+              <tr><td>7</td><td>2006-03-05</td><td>day</td><td>won a top national film award for a supporting role (ceremony date)</td></tr>
+              <tr><td>8</td><td>2012-03-16</td><td>day</td><td>arrested at a political protest</td></tr>
+              <tr><td>9</td><td>2013-02-24</td><td>day</td><td>won the top national film award as a producer (ceremony date)</td></tr>
+              <tr><td>10</td><td>2014-04-28</td><td>day</td><td>engagement to second wife</td></tr>
+              <tr><td>11</td><td>2014-09-27</td><td>day</td><td>second marriage</td></tr>
+              <tr><td>12</td><td>2017-06</td><td>month</td><td>sale of a company he co-founded, for a very large sum</td></tr>
+              <tr><td>13</td><td>2017-06-06</td><td>day</td><td>birth of twins, a daughter and a son</td></tr>
+              <tr><td>14</td><td>2018-07-10</td><td>day</td><td>hit by a car while riding a motorcycle; taken to hospital</td></tr>
+              <tr><td>15</td><td>2025-12-27</td><td>day</td><td>acquired citizenship of a second country</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-901">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-901</b><span class="muted">9 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>male</dd>
+        <dt>Born</dt><dd>8 August 1937, Los Angeles, California, USA (34°03′ N, 118°15′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−8</dd>
+        <dt>Window</dt><dd>16:20 to 20:20 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1961-10-19</td><td>day</td><td>first professional stage appearance, a small part (opening night)</td></tr>
+              <tr><td>2</td><td>1967-12-21</td><td>day</td><td>breakthrough: release of his first major film (release date)</td></tr>
+              <tr><td>3</td><td>1969-05-04</td><td>day</td><td>first marriage (one source gives only the month)</td></tr>
+              <tr><td>4</td><td>1970-10-15</td><td>day</td><td>birth of first child, a daughter (one source gives 1969)</td></tr>
+              <tr><td>5</td><td>1980-04-14</td><td>day</td><td>won the top national film award for the first time (ceremony date)</td></tr>
+              <tr><td>6</td><td>1980-10-06</td><td>day</td><td>divorce from first wife final; separated since 1978</td></tr>
+              <tr><td>7</td><td>1980-10-12</td><td>day</td><td>second marriage (one source gives 21 October)</td></tr>
+              <tr><td>8</td><td>1981-03-20</td><td>day</td><td>birth of a son, a month premature</td></tr>
+              <tr><td>9</td><td>1981-10</td><td>month</td><td>death of mother (one source gives 1982)</td></tr>
+              <tr><td>10</td><td>1983-03</td><td>month</td><td>birth of a daughter</td></tr>
+              <tr><td>11</td><td>1984-08-30</td><td>day</td><td>birth of a son</td></tr>
+              <tr><td>12</td><td>1987-10-27</td><td>day</td><td>birth of youngest child, a daughter</td></tr>
+              <tr><td>13</td><td>1989-03-29</td><td>day</td><td>won the top national film award for the second time (ceremony date)</td></tr>
+              <tr><td>14</td><td>2013</td><td>year</td><td>surgery for cancer, detected early</td></tr>
+              <tr><td>15</td><td>2017-11-01</td><td>day</td><td>publicly accused of past misconduct</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" id="c-858">
+    <div class="sheet">
+      <div class="sheet-head"><b>Case C-858</b><span class="muted">10 of 10</span></div>
+      <dl class="facts">
+        <dt>Sex</dt><dd>female</dd>
+        <dt>Born</dt><dd>26 September 1981, Saginaw, Michigan, USA (43°25′ N, 83°57′ W)</dd>
+        <dt>Clock time</dt><dd>UTC−4</dd>
+        <dt>Window</dt><dd>18:10 to 22:10 local time</dd>
+      </dl>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+          </thead>
+          <tbody>
+              <tr><td>1</td><td>1991</td><td>year</td><td>family moved to West Palm Beach, Florida (26°43′ N, 80°03′ W) for her sports training</td></tr>
+              <tr><td>2</td><td>1995-10</td><td>month</td><td>first professional competition, aged 14</td></tr>
+              <tr><td>3</td><td>1999-09</td><td>month</td><td>first major international title</td></tr>
+              <tr><td>4</td><td>2002-07-08</td><td>day</td><td>ranked world number one in her sport for the first time</td></tr>
+              <tr><td>5</td><td>2009-09-12</td><td>day</td><td>lost a major semi-final on a penalty after an outburst; fined</td></tr>
+              <tr><td>6</td><td>2010-07-07</td><td>day</td><td>foot injury from broken glass; two operations and almost a year away from competition</td></tr>
+              <tr><td>7</td><td>2011-02</td><td>month</td><td>pulmonary embolism and an operation</td></tr>
+              <tr><td>8</td><td>2012-08-04</td><td>day</td><td>won an Olympic gold medal</td></tr>
+              <tr><td>9</td><td>2016-12-10</td><td>day</td><td>engagement (another source gives 29 December)</td></tr>
+              <tr><td>10</td><td>2017-01-28</td><td>day</td><td>won a record-setting major title while eight weeks pregnant</td></tr>
+              <tr><td>11</td><td>2017-09-01</td><td>day</td><td>birth of first child, a daughter, by emergency caesarean; embolism after the delivery</td></tr>
+              <tr><td>12</td><td>2017-11-16</td><td>day</td><td>marriage</td></tr>
+              <tr><td>13</td><td>2018-09-08</td><td>day</td><td>lost a major final after disputes with the umpire; penalised and fined</td></tr>
+              <tr><td>14</td><td>2022-09-02</td><td>day</td><td>last match of her professional career</td></tr>
+              <tr><td>15</td><td>2023-08</td><td>month</td><td>birth of second child, a daughter</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+    </div>
+  </section>
+
+  <section>
+    <h2>Your answer sheet</h2>
+    <p>Your case numbers are already filled in. Copy the sheet into your reply and complete one block per case. The <a href="../">instructions</a> explain each line.</p>
+    <div class="copy-row">
+      <button type="button" id="copy-answer-sheet">Copy answer sheet</button>
+      <span id="copy-status" class="small muted" role="status" aria-live="polite"></span>
+    </div>
+<pre class="sheet" id="answer-sheet" tabindex="0" aria-label="Answer sheet">BLIND RECTIFICATION CHALLENGE - ANSWER SHEET, TESTER 1
+
+Declaration
+I worked alone, from the case sheets only. I did not try to
+identify the people or look up their birth data. I have marked
+every case I recognised.
+True (yes / no):
+
+About your practice
+House system:
+Zodiac and ayanamsa:
+Software:
+Years of practice:
+Rectifications done so far, roughly:
+
+Case: C-964
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-140
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-200
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-456
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-713
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-565
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-589
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-875
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-901
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+
+Case: C-858
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+</pre>
+  </section>
+
+  <footer>
+    <p>Anything unclear? Reply to the email that brought you this link before you start.</p>
+  </footer>
+
+</main>
+<script>
+  (function () {
+    var button = document.getElementById('copy-answer-sheet');
+    var sheet = document.getElementById('answer-sheet');
+    var status = document.getElementById('copy-status');
+    function selectInstead() {
+      var range = document.createRange();
+      range.selectNodeContents(sheet);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      status.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.';
+    }
+    button.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sheet.textContent).then(function () {
+          status.textContent = 'Copied. Paste it into your reply.';
+        }).catch(selectInstead);
+      } else {
+        selectInstead();
+      }
+    });
+  })();
+</script>
+</body>
+</html>

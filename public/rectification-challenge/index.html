@@ -171,6 +171,7 @@
   .sheet table { border-collapse: collapse; width: 100%; min-width: 30rem; }
   .sheet th, .sheet td { text-align: left; padding: 0.28rem 1.1rem 0.28rem 0; vertical-align: top; }
   .sheet th:first-child, .sheet td:first-child { padding-left: 1.1rem; }
+  .sheet th:nth-child(-n+3), .sheet td:nth-child(-n+3) { white-space: nowrap; }
   .sheet thead th {
     font-weight: 500;
     color: var(--muted);
@@ -256,7 +257,7 @@
   </header>
 
   <dl class="brief" aria-label="In short">
-    <div><dt>What you get</dt><dd>Ten case sheets, each with 12 to 15 dated life events.</dd></div>
+    <div><dt>What you get</dt><dd>A page with ten case sheets, each with 12 to 15 dated life events.</dd></div>
     <div><dt>What you send back</dt><dd>One birth time per case, with your confidence in it.</dd></div>
     <div><dt>Methods</dt><dd>Your own: any technique, house system, zodiac and software.</dd></div>
     <div><dt>Conditions</dt><dd>You work alone, from the sheets only, and look nothing up.</dd></div>
@@ -276,7 +277,7 @@
       <li>A case number and the person's sex.</li>
       <li>The birth date and the birthplace, with coordinates.</li>
       <li>The clock time in force at the birthplace, as an offset from UTC. You do not need to research time zones or summer time.</li>
-      <li><strong>A four-hour window</strong> in local clock time. The recorded birth time lies inside it, at a position chosen at random. The middle of the window is no more likely than either end.</li>
+      <li><strong>A four-hour window</strong> in local clock time. The recorded birth time lies inside it, at a position chosen at random. The middle of the window is no more likely than either end. A window is shorter only where four hours would run past midnight into another date.</li>
       <li>12 to 15 life events. Each has a date and a mark for how precisely the date is known: day, month or year.</li>
       <li>Later places of residence, where they are known.</li>
     </ul>
@@ -325,7 +326,7 @@
       <li>Take the cases in the order they are numbered.</li>
       <li>Rectify each one with whatever you would use for a client.</li>
       <li>Settle on one time per case. If the events do not settle it, still give your best time and mark it as a guess. Leaving out the hard cases would make the others look better than they are.</li>
-      <li>Fill in the answer sheet below and send it as a reply to the email that brought your case sheets.</li>
+      <li>Fill in the answer sheet and send it as a reply to the email that brought your case sheets. Your case page has the sheet with your case numbers already filled in.</li>
     </ol>
     <p>If you run out of time, send the cases you finished, in order.</p>
   </section>
@@ -347,7 +348,7 @@
 
   <section>
     <h2>What to send back</h2>
-    <p>Copy the answer sheet into your reply and fill in one block per case.</p>
+    <p>Copy the answer sheet into your reply and fill in one block per case. The copy on your case page already lists your case numbers; this one shows what each line asks for.</p>
     <div class="copy-row">
       <button type="button" id="copy-answer-sheet">Copy answer sheet</button>
       <span id="copy-status" class="small muted" role="status" aria-live="polite"></span>
