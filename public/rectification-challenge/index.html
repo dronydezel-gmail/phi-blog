@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Rectification Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+  /* Layout: one reading column on a cool paper ground; everything a participant
+     handles as data (case sheet, answer sheet) is set as a mono "sheet", like an ephemeris page. */
+  :root {
+    --paper: #f3f5f8;
+    --sheet: #ffffff;
+    --ink: #18202e;
+    --muted: #566074;
+    --rule: #d3dae4;
+    --accent: #274b8c;
+    --accent-soft: #e5ecf8;
+    --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #11151d;
+      --sheet: #19202c;
+      --ink: #e5e9f1;
+      --muted: #9ba6b9;
+      --rule: #2d3646;
+      --accent: #93b3ef;
+      --accent-soft: #1e2a41;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #11151d;
+    --sheet: #19202c;
+    --ink: #e5e9f1;
+    --muted: #9ba6b9;
+    --rule: #2d3646;
+    --accent: #93b3ef;
+    --accent-soft: #1e2a41;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+  section, header { display: flex; flex-direction: column; gap: 0.9rem; }
+  h1, h2, h3, p, ul, ol, dl, figure, table, pre { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2.3rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1rem; font-weight: 600; }
+  .eyebrow {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lead { font-size: 1.14rem; line-height: 1.55; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.92rem; }
+  ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  strong { font-weight: 600; }
+
+  /* in short */
+  .brief {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.25rem 1.4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+  }
+  .brief div { display: flex; flex-direction: column; gap: 0.15rem; }
+  .brief dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brief dd { margin: 0; }
+
+  /* the one emphasised block: working blind */
+  .blind {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 1.2rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  /* sheets */
+  .sheet {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-family: var(--font-data);
+    font-size: 0.86rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  .sheet-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.5rem 1rem;
+    padding: 0.7rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sheet-head b { font-weight: 500; font-size: 0.98rem; }
+  .tag {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 3px;
+    padding: 0.05rem 0.45rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.25rem 1.2rem;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .facts dt { color: var(--muted); }
+  .facts dd { margin: 0; }
+  .scroll { overflow-x: auto; }
+  .sheet table { border-collapse: collapse; width: 100%; min-width: 30rem; }
+  .sheet th, .sheet td { text-align: left; padding: 0.28rem 1.1rem 0.28rem 0; vertical-align: top; }
+  .sheet th:first-child, .sheet td:first-child { padding-left: 1.1rem; }
+  .sheet thead th {
+    font-weight: 500;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+    padding-top: 0.7rem;
+    padding-bottom: 0.4rem;
+  }
+  .sheet tbody tr:first-child td { padding-top: 0.6rem; }
+  .sheet tbody tr:last-child td { padding-bottom: 0.8rem; }
+  figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; }
+
+  pre.sheet {
+    padding: 1rem 1.1rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--sheet);
+    background: var(--accent);
+    border: 0;
+    border-radius: 5px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+  }
+  button:hover { filter: brightness(1.08); }
+  button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* scoring table */
+  .scores { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .scores th, .scores td { text-align: left; padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .scores thead th { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .scores td:last-child, .scores th:last-child { padding-right: 0; white-space: nowrap; }
+  .pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sheet);
+    background: var(--accent);
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+    margin-left: 0.4rem;
+    vertical-align: 0.08em;
+  }
+
+  .levels { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1rem; }
+  .levels dt { font-family: var(--font-data); font-weight: 500; color: var(--accent); }
+  .levels dd { margin: 0; }
+
+  .qa { display: flex; flex-direction: column; gap: 1.2rem; }
+  .qa div { display: flex; flex-direction: column; gap: 0.25rem; }
+
+  footer { border-top: 1px solid var(--rule); padding-top: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    main { padding-top: 2rem; gap: 2.25rem; }
+    h1 { font-size: 1.85rem; }
+    .facts { grid-template-columns: 1fr; gap: 0 1rem; }
+    .facts dd { margin-bottom: 0.4rem; }
+  }
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    main { max-width: none; padding: 0; gap: 1.6rem; }
+    .copy-row { display: none; }
+    .sheet, .blind, .brief { break-inside: avoid; }
+    h2 { break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header>
+    <p class="eyebrow">Instructions for participants</p>
+    <h1>Blind rectification challenge</h1>
+    <p class="lead">You receive anonymous case sheets: a birth date, a birthplace, a four-hour window and a list of dated life events. You rectify the birth time with your own methods. We then compare your answer with the time on the person's birth record.</p>
+  </header>
+
+  <dl class="brief" aria-label="In short">
+    <div><dt>What you get</dt><dd>Ten case sheets, each with 12 to 15 dated life events.</dd></div>
+    <div><dt>What you send back</dt><dd>One birth time per case, with your confidence in it.</dd></div>
+    <div><dt>Methods</dt><dd>Your own: any technique, house system, zodiac and software.</dd></div>
+    <div><dt>Conditions</dt><dd>You work alone, from the sheets only, and look nothing up.</dd></div>
+    <div><dt>Effort</dt><dd>Most people need one to two hours per case.</dd></div>
+    <div><dt>Deadline</dt><dd>The date in the email that brought your case sheets.</dd></div>
+  </dl>
+
+  <section>
+    <h2>Why we are asking</h2>
+    <p>We are building software for birth-time rectification. It applies the standard techniques, and so far it cannot recover documented birth times from life events. Before we draw any conclusion, we want to see how experienced practitioners do on the same kind of material, and to learn from those who do it well.</p>
+    <p>The task is the one you do for a client, without the interview. The conditions are the same for everyone, and the scoring rules below were fixed before the first case sheet went out.</p>
+  </section>
+
+  <section>
+    <h2>What is on a case sheet</h2>
+    <ul>
+      <li>A case number and the person's sex.</li>
+      <li>The birth date and the birthplace, with coordinates.</li>
+      <li>The clock time in force at the birthplace, as an offset from UTC. You do not need to research time zones or summer time.</li>
+      <li><strong>A four-hour window</strong> in local clock time. The recorded birth time lies inside it, at a position chosen at random. The middle of the window is no more likely than either end.</li>
+      <li>12 to 15 life events. Each has a date and a mark for how precisely the date is known: day, month or year.</li>
+      <li>Later places of residence, where they are known.</li>
+    </ul>
+
+    <figure>
+      <div class="sheet">
+        <div class="sheet-head"><b>Case C-07</b><span class="tag">Invented example</span></div>
+        <dl class="facts">
+          <dt>Sex</dt><dd>female</dd>
+          <dt>Born</dt><dd>14 March 1952, Lyon, France (45°46′ N, 4°50′ E)</dd>
+          <dt>Clock time</dt><dd>UTC+1, no summer time in force</dd>
+          <dt>Window</dt><dd>09:20 to 13:20 local time</dd>
+        </dl>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr><th scope="col">No.</th><th scope="col">Date</th><th scope="col">Known to</th><th scope="col">Event</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>1958-09</td><td>month</td><td>started school</td></tr>
+              <tr><td>2</td><td>1963-06-02</td><td>day</td><td>death of father</td></tr>
+              <tr><td>3</td><td>1970-10</td><td>month</td><td>left home, moved to Paris (48°51′ N, 2°21′ E)</td></tr>
+              <tr><td>4</td><td>1974-07-06</td><td>day</td><td>marriage</td></tr>
+              <tr><td>5</td><td>1976-02-19</td><td>day</td><td>birth of first child, a daughter</td></tr>
+              <tr><td>6</td><td>1979-11-23</td><td>day</td><td>birth of second child, a son</td></tr>
+              <tr><td>7</td><td>1983</td><td>year</td><td>left employment, started own business</td></tr>
+              <tr><td>8</td><td>1987-04-11</td><td>day</td><td>serious road accident, weeks in hospital</td></tr>
+              <tr><td>9</td><td>1991-09-30</td><td>day</td><td>divorce made final</td></tr>
+              <tr><td>10</td><td>1995-05-17</td><td>day</td><td>death of mother</td></tr>
+              <tr><td>11</td><td>1998-06-20</td><td>day</td><td>second marriage</td></tr>
+              <tr><td>12</td><td>2003-03</td><td>month</td><td>major professional award</td></tr>
+              <tr><td>13</td><td>2009-01-12</td><td>day</td><td>planned surgery</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <figcaption>This person does not exist. Real case sheets have the same layout.</figcaption>
+    </figure>
+
+    <p>Every real case is a person whose birth time comes from a birth certificate or a registry entry (Rodden rating AA). Names are removed and events are described in neutral words. Event dates come from published sources.</p>
+  </section>
+
+  <section>
+    <h2>What to do</h2>
+    <ol>
+      <li>Take the cases in the order they are numbered.</li>
+      <li>Rectify each one with whatever you would use for a client.</li>
+      <li>Settle on one time per case. If the events do not settle it, still give your best time and mark it as a guess. Leaving out the hard cases would make the others look better than they are.</li>
+      <li>Fill in the answer sheet below and send it as a reply to the email that brought your case sheets.</li>
+    </ol>
+    <p>If you run out of time, send the cases you finished, in order.</p>
+  </section>
+
+  <section>
+    <h2>Working blind</h2>
+    <div class="blind">
+      <p>The result is only worth something if nobody could have seen the recorded times. One looked-up time would spoil the whole challenge, including the work of every other participant.</p>
+      <ul>
+        <li>Do not try to work out who a person is.</li>
+        <li>Do not search for the birth data: no Astro-Databank, no other chart collection, no web search on the date, the place or the events.</li>
+        <li>Do not put case details into a search engine or an AI assistant.</li>
+        <li>Do not discuss the cases with other participants until the results are out.</li>
+        <li>If you recognise a person, or already know their chart, stop work on that case and mark it as recognised. It is left out and does not count against you.</li>
+      </ul>
+      <p>Some of the people are well known, so recognising one or two is normal.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What to send back</h2>
+    <p>Copy the answer sheet into your reply and fill in one block per case.</p>
+    <div class="copy-row">
+      <button type="button" id="copy-answer-sheet">Copy answer sheet</button>
+      <span id="copy-status" class="small muted" role="status" aria-live="polite"></span>
+    </div>
+<pre class="sheet" id="answer-sheet" tabindex="0" aria-label="Answer sheet">BLIND RECTIFICATION CHALLENGE - ANSWER SHEET
+
+Declaration
+I worked alone, from the case sheets only. I did not try to
+identify the people or look up their birth data. I have marked
+every case I recognised.
+True (yes / no):
+
+About your practice
+House system:
+Zodiac and ayanamsa:
+Software:
+Years of practice:
+Rectifications done so far, roughly:
+
+One block per case, in the order given
+
+Case:
+Rectified time (local clock time, HH:MM):
+Ascendant for that time (sign and degree):
+Confidence (A / B / C):
+Second choice, optional (HH:MM):
+Recognised the person (yes / no):
+Hours spent:
+Main techniques:
+Events that decided it (numbers):
+Notes:
+</pre>
+
+    <h3>Confidence</h3>
+    <dl class="levels">
+      <dt>A</dt><dd>Firm. You would give this time to a client and expect it to be right within about 5 minutes.</dd>
+      <dt>B</dt><dd>Probable. You expect it to be right within about 15 minutes.</dd>
+      <dt>C</dt><dd>A guess. The events did not settle it.</dd>
+    </dl>
+    <p class="small muted">The Ascendant lets us catch a time-zone slip and ask you about it, so that a conversion error is not scored as a wrong rectification. A second choice is recorded and reported, but only your first time is scored.</p>
+  </section>
+
+  <section>
+    <h2>How answers are scored</h2>
+    <p>Each answer is compared with the recorded birth time. Chance means an answer that has nothing to do with the record. Because the recorded time sits at a random place in the window, we can work out the chance level exactly for every answer, wherever in the window it falls.</p>
+    <div class="scroll">
+      <table class="scores">
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">By chance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Answers within 10 minutes of the recorded time <span class="pill">Main measure</span></td><td>about 1 in 12</td></tr>
+          <tr><td>Answers within 4 minutes of the recorded time</td><td>about 1 in 30</td></tr>
+          <tr><td>Median distance from the recorded time</td><td>60 to 70 minutes</td></tr>
+          <tr><td>Rising sign correct</td><td>worked out per case</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li>The main measure uses 10 minutes because birth records are rounded, often to the nearest 5 or 15 minutes. A closer match cannot be checked against them.</li>
+      <li>Every answer counts, including guesses. Recognised cases are left out.</li>
+      <li>We also report whether A answers are closer than C answers, and how closely different participants agree with each other on the same case.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What happens with the result</h2>
+    <ul>
+      <li>Once all answers are in, you receive your own answers next to the recorded times, and the overall result.</li>
+      <li>Published results use a code for each participant. Your name appears only if you ask for it.</li>
+      <li>If the group, or any one participant, lands within 10 minutes clearly more often than chance, we run a second round on new cases to confirm it and ask how you work. Clearly means odds below 1 in 100 that luck would do as well.</li>
+      <li>You can withdraw at any time. Tell us and we delete your answers.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Questions you may have</h2>
+    <div class="qa">
+      <div>
+        <h3>I normally use appearance and temperament to choose the Ascendant.</h3>
+        <p>We cannot give them without revealing who the person is. The four-hour window already limits the rising sign to two or three candidates. Say in your notes where you missed this information.</p>
+      </div>
+      <div>
+        <h3>Which house system, zodiac or ayanamsa should I use?</h3>
+        <p>Your own. Western, Hellenistic and Vedic approaches are all welcome. Name what you used on the answer sheet.</p>
+      </div>
+      <div>
+        <h3>May I use software, including automatic rectification?</h3>
+        <p>Yes, any tool that works from the case sheet alone. Name it on the answer sheet.</p>
+      </div>
+      <div>
+        <h3>Two times fit equally well.</h3>
+        <p>Give the one you would give a client and put the other as your second choice.</p>
+      </div>
+      <div>
+        <h3>I think the clock time on the sheet is wrong.</h3>
+        <p>Use it anyway and tell us in the notes. Each offset was taken from historical time-zone data and cross-checked.</p>
+      </div>
+      <div>
+        <h3>An event date looks doubtful.</h3>
+        <p>Use the event as given or leave it out of your reasoning, and tell us which you did.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Anything unclear? Reply to the email that brought your case sheets before you start. Thank you for taking part.</p>
+  </footer>
+
+</main>
+<script>
+  (function () {
+    var button = document.getElementById('copy-answer-sheet');
+    var sheet = document.getElementById('answer-sheet');
+    var status = document.getElementById('copy-status');
+    function selectInstead() {
+      var range = document.createRange();
+      range.selectNodeContents(sheet);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      status.textContent = 'Selected. Press Ctrl+C or Cmd+C to copy.';
+    }
+    button.addEventListener('click', function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(sheet.textContent).then(function () {
+          status.textContent = 'Copied. Paste it into your reply.';
+        }).catch(selectInstead);
+      } else {
+        selectInstead();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
