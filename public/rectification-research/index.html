@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rectification research summary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+  /* Layout: one reading column on a cool paper ground, as on the challenge pages; every result
+     sits in a ruled table with its score in a mono column, like a line of an ephemeris. */
+  :root {
+    --paper: #f3f5f8;
+    --sheet: #ffffff;
+    --ink: #18202e;
+    --muted: #566074;
+    --rule: #d3dae4;
+    --accent: #274b8c;
+    --accent-soft: #e5ecf8;
+    --first: #84b9f3;     /* chart: first look */
+    --fresh: #1757ac;     /* chart: re-test on new charts */
+    --band: #eef1f6;      /* chart: range that chance gives */
+    --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+    --font-body: "IBM Plex Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+    --font-data: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #11151d;
+      --sheet: #19202c;
+      --ink: #e5e9f1;
+      --muted: #9ba6b9;
+      --rule: #2d3646;
+      --accent: #93b3ef;
+      --accent-soft: #1e2a41;
+      --first: #1b64be;
+      --fresh: #84b9f3;
+      --band: #212a39;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #11151d;
+    --sheet: #19202c;
+    --ink: #e5e9f1;
+    --muted: #9ba6b9;
+    --rule: #2d3646;
+    --accent: #93b3ef;
+    --accent-soft: #1e2a41;
+    --first: #1b64be;
+    --fresh: #84b9f3;
+    --band: #212a39;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.6;
+  }
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.75rem;
+  }
+  section, header { display: flex; flex-direction: column; gap: 0.9rem; }
+  h1, h2, h3, p, ul, ol, dl, figure, table { margin: 0; }
+  h1, h2, h3 { text-wrap: balance; }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2.2rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; margin-top: 0.8rem; }
+  .eyebrow {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lead { font-size: 1.14rem; line-height: 1.55; }
+  .muted { color: var(--muted); }
+  .small { font-size: 0.92rem; }
+  ul, ol { padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.45rem; }
+  strong { font-weight: 600; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  /* in short */
+  .brief {
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1.25rem 1.4rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem 2rem;
+  }
+  .brief div { display: flex; flex-direction: column; gap: 0.15rem; }
+  .brief dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .brief dd { margin: 0; }
+
+  /* the one emphasised block */
+  .note {
+    background: var(--accent-soft);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    padding: 1.1rem 1.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* result tables */
+  .scroll { overflow-x: auto; }
+  table.results {
+    width: 100%;
+    min-width: 33rem;
+    border-collapse: collapse;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .results th, .results td { text-align: left; padding: 0.55rem 0.9rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .results tbody tr:last-child td { border-bottom: 0; }
+  .results thead th {
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .results td.z, .results th.z {
+    font-family: var(--font-data);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .results td.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .results th.n { text-align: right; }
+  .results tr.group td {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 0.8rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 0;
+  }
+  .results tr.total td { font-weight: 600; border-top: 2px solid var(--rule); }
+  .results td.what { color: var(--muted); }
+
+  /* chart */
+  .viz {
+    position: relative;
+    background: var(--sheet);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 1rem 1.1rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; font-size: 0.88rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; }
+  .legend .k-first { border: 3px solid var(--first); background: var(--sheet); }
+  .legend .k-fresh { background: var(--fresh); }
+  .viz svg { display: block; width: 100%; min-width: 34rem; height: auto; font-family: var(--font-body); }
+  .viz .band { fill: var(--band); }
+  .viz .grid { stroke: var(--rule); stroke-width: 1; }
+  .viz .zero { stroke: var(--muted); stroke-width: 1; }
+  .viz .link { stroke: var(--muted); stroke-width: 2; stroke-linecap: round; opacity: 0.55; }
+  .viz .first { fill: var(--sheet); stroke: var(--first); stroke-width: 3; }
+  .viz .fresh { fill: var(--fresh); stroke: var(--sheet); stroke-width: 2; }
+  .viz .name { fill: var(--ink); font-size: 13px; font-weight: 500; }
+  .viz .sub, .viz .tick, .viz .axis { fill: var(--muted); font-size: 11.5px; }
+  .viz .val { fill: var(--ink); font-size: 12px; font-family: var(--font-data); }
+  .viz .mark { cursor: default; outline: none; }
+  .viz .mark:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
+  .tip {
+    position: absolute;
+    pointer-events: none;
+    max-width: 16rem;
+    background: var(--ink);
+    color: var(--sheet);
+    font-size: 0.82rem;
+    line-height: 1.35;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.1s;
+    z-index: 2;
+  }
+  .tip.on { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+  figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; }
+
+  .steps { counter-reset: s; list-style: none; padding-left: 0; gap: 0.8rem; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 2rem 1fr; gap: 0 0.4rem; }
+  .steps li::before {
+    content: counter(s);
+    font-family: var(--font-data);
+    font-weight: 500;
+    color: var(--accent);
+  }
+
+  footer { border-top: 1px solid var(--rule); padding-top: 1.1rem; color: var(--muted); font-size: 0.92rem; }
+
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.8rem; }
+    main { padding-top: 2rem; gap: 2.25rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="eyebrow">Research summary for astrologers · December 2026</p>
+  <h1>Can software find a birth time from dated life events?</h1>
+  <p class="lead">We built software that applies the standard timing techniques to a person's dated life events and searches the whole birth day for the time that fits best. We then tested it on 377 people whose birth time is known from a birth record. This page says what we tried and what we found.</p>
+</header>
+
+<section aria-labelledby="short">
+  <h2 id="short">In short</h2>
+  <dl class="brief">
+    <div><dt>The question</dt><dd>Do the timing techniques mark the dates of real life events more clearly at the recorded birth time than at other times of the same day?</dd></div>
+    <div><dt>The data</dt><dd>377 people with a birth time from a certificate or civil register (Rodden AA), and 5,523 dated events from their biographies.</dd></div>
+    <div><dt>The result</dt><dd>No technique, alone or combined with the others, picked out the recorded birth time better than a random time of the day.</dd></div>
+    <div><dt>The leads</dt><dd>Four results looked promising at first sight. Each was tested again on newly collected charts, and none held.</dd></div>
+    <div><dt>Still open</dt><dd>Whether astrologers can do it by judgement. A blind challenge with working astrologers is running now.</dd></div>
+  </dl>
+</section>
+
+<section aria-labelledby="software">
+  <h2 id="software">What the software does</h2>
+  <p>For a birth date and place it casts a chart for every 30 seconds of the day, 2,880 candidate charts in all. For each candidate it works out, over the whole life, when each technique comes exact: a direction, a progression, a transit to an angle, a change of time lord, a return. Then it asks one thing: at which birth time do these indications fall on the dates of the person's events more often than on other dates?</p>
+  <p>We first checked that the machinery works. On invented lives, where the events are generated from the techniques themselves and the birth time is hidden, the software finds the hidden time to within four minutes whenever the planted pattern is strong. So the arithmetic and the search are sound. What remained to be seen was whether real lives behave that way.</p>
+</section>
+
+<section aria-labelledby="data">
+  <h2 id="data">The people and their events</h2>
+  <ul>
+    <li><strong>Birth times from records only.</strong> We used only times rated AA, quoted from a birth certificate or a civil register, as listed by Astro-Databank and astrotheme. For each person we recomputed the chart and kept the record only if our Ascendant and Midheaven matched the source's within 6 minutes of arc. That check also settles the time zone.</li>
+    <li><strong>Public figures.</strong> Their lives are documented, so their events can be dated. We looked up about 3,600 names and kept those with a record-based time.</li>
+    <li><strong>12 to 15 events each.</strong> Marriages and separations, births of children, deaths of parents and partners, the first job, career peaks and losses, moves and emigration, illness, accidents and surgery, arrests and trials. About six in ten are dated to the exact day, the rest to the month or the year.</li>
+    <li><strong>Collected blind.</strong> The people who compiled the events were given a name and a birth date, never the birth time, and worked from biographies only. We then checked the exact dates against the pages they cited: close to nine in ten appear there word for word.</li>
+    <li><strong>A sealed set.</strong> 51 charts were set aside part-way through the work and have not been scored since. They are kept for one final check of any result that survives everything else.</li>
+  </ul>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th>Collection</th><th class="n">People</th><th class="n">Events</th><th>Who they are</th></tr></thead>
+      <tbody>
+        <tr><td>First collections</td><td class="n">153</td><td class="n">2,268</td><td class="what">About half born in the United States, the rest mostly in Western Europe. Includes the sealed 51.</td></tr>
+        <tr><td>Minute-exact records</td><td class="n">112</td><td class="n">1,630</td><td class="what">The recorded minute is not a multiple of five, so the time was not rounded. Nearly all are US birth certificates.</td></tr>
+        <tr><td>Born outside the US</td><td class="n">112</td><td class="n">1,625</td><td class="what">France 65, Italy 22, Germany 6, Spain 4 and ten other countries. Born between 1802 and 1998.</td></tr>
+        <tr class="total"><td>Together</td><td class="n">377</td><td class="n">5,523</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section aria-labelledby="judge">
+  <h2 id="judge">How a technique is judged</h2>
+  <ol class="steps">
+    <li><span><strong>The event date against other dates.</strong> For each event we measure how strongly the technique is active on the real date, and on 120 other dates in the same life: the same event moved between six months and ten years earlier or later. If the technique marks events, the real date should rank high.</span></li>
+    <li><span><strong>The recorded time against other times.</strong> We do this for the chart of the recorded birth time and for 120 other times of the same day. Only a technique that does better at the recorded time than at wrong times can help to rectify a chart.</span></li>
+    <li><span><strong>One score.</strong> The outcome is a score called z. Zero means the recorded time did no better than a wrong time. Chance alone keeps z between −2 and +2 about 19 times in 20.</span></li>
+    <li><span><strong>Pass marks fixed beforehand.</strong> Before each test we wrote down what would count as a result. Where many variations were tried at once the mark was higher, up to 3.4, because among many tries one will look good by luck.</span></li>
+    <li><span><strong>New charts decide.</strong> Anything that looked promising was tested once more on charts collected afterwards, again with the pass mark fixed in advance.</span></li>
+  </ol>
+  <div class="note">
+    <p><strong>Could a real effect have gone unnoticed?</strong> We planted a weak one to find out. When only one event in five was placed on the better of two random days according to a technique, the score came out near +5. An effect of that size would have been plain to see.</p>
+  </div>
+</section>
+
+<section aria-labelledby="tested">
+  <h2 id="tested">What we tested and what we found</h2>
+
+  <h3>The classical timing techniques</h3>
+  <p>Tropical zodiac and Placidus houses, on 102 charts with 1,512 events. Each kind of event has its significators: for a marriage the 7th house, its ruler, Venus and so on. We also ran everything without meanings, counting any planet for any event, and the picture was the same.</p>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th>Technique</th><th>What counted as an indication</th><th class="z">z</th></tr></thead>
+      <tbody>
+        <tr class="group"><td colspan="3">Directions</td></tr>
+        <tr><td>Solar arc</td><td class="what">Directed angles to natal planets, directed planets to natal angles</td><td class="z">−1.00</td></tr>
+        <tr><td>Secondary progressed angles</td><td class="what">Progressed Ascendant and Midheaven to natal planets</td><td class="z">+0.90</td></tr>
+        <tr><td>Primary directions</td><td class="what">Planets to the Ascendant and Midheaven: conjunction and opposition in mundo, zodiacal aspects, direct and converse, Naibod key</td><td class="z">−1.62</td></tr>
+        <tr class="group"><td colspan="3">Secondary progressions</td></tr>
+        <tr><td>Progressed Moon</td><td class="what">Conjunction, opposition and square to the angles; conjunction to the other house cusps</td><td class="z">+0.22</td></tr>
+        <tr><td>Progressed Sun, Mercury, Venus, Mars</td><td class="what">Aspects to the angles</td><td class="z">+0.08</td></tr>
+        <tr class="group"><td colspan="3">Transits</td></tr>
+        <tr><td>Mars to Pluto</td><td class="what">Aspects to the angles and conjunctions to the house cusps, every pass including retrograde ones</td><td class="z">−2.10</td></tr>
+        <tr><td>Eclipses</td><td class="what">Solar and lunar eclipses within 4° of an angle or cusp</td><td class="z">−2.01</td></tr>
+        <tr class="group"><td colspan="3">Time lords</td></tr>
+        <tr><td>Annual profections</td><td class="what">The lord of the year</td><td class="z">+0.49</td></tr>
+        <tr><td>Firdaria</td><td class="what">Major and sub-period lords, day and night sequences</td><td class="z">+0.54</td></tr>
+        <tr><td>Zodiacal releasing</td><td class="what">From Fortune and Spirit, two levels, peak periods and the loosing of the bond</td><td class="z">+0.99</td></tr>
+        <tr class="group"><td colspan="3">Returns</td></tr>
+        <tr><td>Solar return</td><td class="what">Return Ascendant and Midheaven on natal planets and angles, cast for the place of residence</td><td class="z">+0.24</td></tr>
+        <tr class="group"><td colspan="3">Vedic</td></tr>
+        <tr><td>Vimshottari dasha</td><td class="what">Lahiri zodiac; dasha and antardasha lords by house rulership and occupation from Lagna and Moon, karakas, divisional charts</td><td class="z">+0.65</td></tr>
+        <tr><td>Jupiter and Saturn double transit</td><td class="what">Over the house of the event or its lord</td><td class="z">−0.29</td></tr>
+        <tr class="total"><td>All thirteen together</td><td class="what">The software's combined judgement</td><td class="z">−0.95</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>In plain terms: on the first 25 real charts the software's best time was off by a median of 6 hours 44 minutes, which is what guessing gives. Its own confidence gauge reported "not enough evidence" on every one of them. The two transit rows stand below zero; that is the fourth lead described further down.</p>
+
+  <h3>Other settings and frames of reference</h3>
+  <p>23 variations gave 161 scores on the same 102 charts. The largest was +1.75, and the pass mark was 3.4.</p>
+  <ul>
+    <li><strong>House systems:</strong> Koch, Regiomontanus, Campanus, Equal, Whole sign, Porphyry.</li>
+    <li><strong>Zodiac:</strong> sidereal signs (Lahiri) for rulerships, profections and releasing; then the sign boundaries shifted in 3° steps from 3° to 27°.</li>
+    <li><strong>Precession:</strong> transits, eclipses and solar returns measured against the stars instead of the equinox.</li>
+    <li><strong>Place of the solar return:</strong> the birthplace in place of the residence.</li>
+    <li><strong>Observer:</strong> topocentric positions, and geocentric latitude for the angles.</li>
+    <li><strong>Keys and rates:</strong> Ptolemy's key in place of Naibod's for primary directions; the mean rate for solar arcs.</li>
+    <li><strong>The ephemeris itself:</strong> our positions agree with NASA's JPL ephemeris within 0.6 seconds of arc, far finer than any orb.</li>
+    <li><strong>A clock that runs early or late:</strong> we scanned every 2 minutes from 12 hours before to 12 hours after the recorded time. No time near the record stands out, so the records are not systematically early or late.</li>
+  </ul>
+
+  <h3>The Western sidereal school</h3>
+  <p>The school of Fagan and Bradley keeps Western calculation in a zodiac fixed to the stars, sets sign rulerships aside, and reads planets close to fast-moving angles. We tested its three main timing tools on the same 102 charts. The pass mark was 2.24.</p>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th>Tool</th><th>What counted as an indication</th><th class="z">z</th></tr></thead>
+      <tbody>
+        <tr><td>Quotidian angles</td><td class="what">The natal angles progressed about 1° a day, meeting natal, progressed and transiting planets within about 1°</td><td class="z">−0.61</td></tr>
+        <tr><td>Sidereal solar return</td><td class="what">Planets within 10° of the return's angles, measured in mundo; natal planets on those angles</td><td class="z">−0.96</td></tr>
+        <tr><td>Sidereal lunar and demi-lunar returns</td><td class="what">Read in the same way, each in force until the next</td><td class="z">−1.07</td></tr>
+        <tr class="total"><td>All three together</td><td></td><td class="z">−1.51</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Rules that need no events</h3>
+  <p>Some classical rules allow only certain minutes of the day as a birth time. For 153 recorded times we asked whether the recorded minute fits the rule better than the other minutes of that day.</p>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th>Rule</th><th>What it says</th><th class="z">z</th></tr></thead>
+      <tbody>
+        <tr><td>Trutine of Hermes</td><td class="what">The Moon at the prenatal epoch stands on the birth Ascendant or Descendant</td><td class="z">+0.84</td></tr>
+        <tr><td>Animodar</td><td class="what">An angle has the degree of the ruler of the New or Full Moon before birth</td><td class="z">−0.11</td></tr>
+        <tr><td>Kunda</td><td class="what">81 times the sidereal Ascendant falls in the Moon's nakshatra or its trines; tested on the 40 minute-exact records, where it held 3 times and chance predicts 4 to 5</td><td class="z">none</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Selections of events</h3>
+  <p>Astrologers rectify from a few telling events, so we scored every event on its own and tested twelve selections fixed beforehand, each against eleven scores. Of those 132 scores the largest was +2.53, against a pass mark of 3.36. The table shows ten of the selections, with the combined judgement of the thirteen techniques.</p>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th>Events used</th><th class="n">Events</th><th class="z">z</th></tr></thead>
+      <tbody>
+        <tr><td>Dated to the exact day</td><td class="n">1,005</td><td class="z">−0.50</td></tr>
+        <tr><td>Not fixed by a calendar (no elections, ceremonies or premieres)</td><td class="n">1,202</td><td class="z">−1.02</td></tr>
+        <tr><td>Family events: marriage, separation, a child, a death of parent or partner</td><td class="n">642</td><td class="z">−0.79</td></tr>
+        <tr><td>Career events</td><td class="n">463</td><td class="z">−0.22</td></tr>
+        <tr><td>Shocks: accident, illness, legal trouble, a death</td><td class="n">310</td><td class="z">+0.62</td></tr>
+        <tr><td>Life-changing events only</td><td class="n">781</td><td class="z">−1.68</td></tr>
+        <tr><td>The five most important per person</td><td class="n">510</td><td class="z">−2.08</td></tr>
+        <tr><td>The three most important per person</td><td class="n">306</td><td class="z">−2.30</td></tr>
+        <tr><td>The five that fit each candidate time best</td><td class="n">510</td><td class="z">+0.26</td></tr>
+        <tr><td>The three that fit each candidate time best</td><td class="n">306</td><td class="z">+0.84</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The last two rows are the fair form of "use only the events that fit". Every candidate time may choose its own best events, the wrong times as well as the recorded one. If only one time is allowed to choose, any time can be made to look right.</p>
+
+  <h3>Better records and tuned weights</h3>
+  <ul>
+    <li><strong>Minute-exact records.</strong> On the 112 charts whose times were not rounded, the picture is the same. The three sidereal tools together gave +1.88 there, below every pass mark.</li>
+    <li><strong>Weights chosen by the computer.</strong> We let the software tune the weight of each technique on four fifths of the charts and tested the tuned version on the remaining fifth. The result was +0.40, and +0.87 without event meanings. The tuning found nothing to learn.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="leads">
+  <h2 id="leads">Four leads, and what became of them</h2>
+  <p>With hundreds of scores some will be large by luck. Four stood out. Each was then tested once on charts that had not been collected when it was noticed.</p>
+  <figure>
+    <div class="viz" id="viz">
+      <div class="legend" aria-hidden="true">
+        <span><i class="k-first"></i>First look, on the charts where it was noticed</span>
+        <span><i class="k-fresh"></i>Test on new charts</span>
+      </div>
+      <div class="scroll">
+        <svg viewBox="0 0 680 292" role="img" aria-label="Four leads, each shown as its score at first look and its score on new charts. All four move towards zero on new charts.">
+          <rect class="band" x="335" y="34" width="210" height="206"></rect>
+          <text class="sub" x="440" y="26" text-anchor="middle">what chance alone gives 19 times in 20</text>
+          <line class="grid" x1="230" y1="34" x2="230" y2="240"></line>
+          <line class="grid" x1="335" y1="34" x2="335" y2="240"></line>
+          <line class="zero" x1="440" y1="34" x2="440" y2="240"></line>
+          <line class="grid" x1="545" y1="34" x2="545" y2="240"></line>
+          <line class="grid" x1="650" y1="34" x2="650" y2="240"></line>
+          <text class="tick" x="230" y="257" text-anchor="middle">−4</text>
+          <text class="tick" x="335" y="257" text-anchor="middle">−2</text>
+          <text class="tick" x="440" y="257" text-anchor="middle">0</text>
+          <text class="tick" x="545" y="257" text-anchor="middle">+2</text>
+          <text class="tick" x="650" y="257" text-anchor="middle">+4</text>
+          <text class="axis" x="440" y="281" text-anchor="middle">score z: the recorded birth time compared with wrong times of the same day</text>
+
+          <text class="name" x="196" y="59" text-anchor="end">Secondary progressions</text>
+          <text class="sub" x="196" y="74" text-anchor="end">22 charts, then 48 new</text>
+          <line class="link" x1="589" y1="62" x2="435" y2="62"></line>
+          <g class="mark" tabindex="0" data-tip="Secondary progressions, first look: z +2.97 on 22 charts"><circle class="first" cx="595.9" cy="62" r="6"></circle></g>
+          <g class="mark" tabindex="0" data-tip="Secondary progressions, 48 new charts: z −0.26"><circle class="fresh" cx="426.4" cy="62" r="6.5"></circle></g>
+          <text class="val" x="607" y="66">+2.97</text>
+          <text class="val" x="415" y="66" text-anchor="end">−0.26</text>
+
+          <text class="name" x="196" y="109" text-anchor="end">Time lords</text>
+          <text class="sub" x="196" y="124" text-anchor="end">48 charts, then 83 new</text>
+          <line class="link" x1="561" y1="112" x2="431" y2="112"></line>
+          <g class="mark" tabindex="0" data-tip="Time lords, first look: z +2.44 on 48 charts"><circle class="first" cx="568.1" cy="112" r="6"></circle></g>
+          <g class="mark" tabindex="0" data-tip="Time lords, 83 new charts: z −0.33"><circle class="fresh" cx="422.7" cy="112" r="6.5"></circle></g>
+          <text class="val" x="579" y="116">+2.44</text>
+          <text class="val" x="411" y="116" text-anchor="end">−0.33</text>
+
+          <text class="name" x="196" y="159" text-anchor="end">Sidereal lunar return</text>
+          <text class="sub" x="196" y="174" text-anchor="end">25 charts, then 112 new</text>
+          <line class="link" x1="585" y1="162" x2="471" y2="162"></line>
+          <g class="mark" tabindex="0" data-tip="Sidereal lunar return, first look: z +2.90 on 25 minute-exact charts"><circle class="first" cx="592.3" cy="162" r="6"></circle></g>
+          <g class="mark" tabindex="0" data-tip="Sidereal lunar return, 112 new minute-exact charts: z +0.43"><circle class="fresh" cx="462.6" cy="162" r="6.5"></circle></g>
+          <text class="val" x="603" y="166">+2.90</text>
+          <text class="val" x="463" y="148" text-anchor="middle">+0.43</text>
+
+          <text class="name" x="196" y="209" text-anchor="end">Transits to the angles</text>
+          <text class="sub" x="196" y="224" text-anchor="end">51 charts, then 112 new</text>
+          <line class="link" x1="265" y1="212" x2="349" y2="212"></line>
+          <g class="mark" tabindex="0" data-tip="Transits to the angles, first look: z −3.46 on 51 charts born outside the US"><circle class="first" cx="258.4" cy="212" r="6"></circle></g>
+          <g class="mark" tabindex="0" data-tip="Transits to the angles, 112 new charts born outside the US: z −1.58"><circle class="fresh" cx="357.1" cy="212" r="6.5"></circle></g>
+          <text class="val" x="247" y="216" text-anchor="end">−3.46</text>
+          <text class="val" x="368" y="216">−1.58</text>
+        </svg>
+      </div>
+      <div class="tip" id="tip" role="status"></div>
+    </div>
+    <figcaption>Each lead moved towards zero when tested on new charts. None passed its test.</figcaption>
+  </figure>
+  <div class="scroll">
+    <table class="results">
+      <thead><tr><th>Lead</th><th>First look</th><th>On new charts</th><th>Outcome</th></tr></thead>
+      <tbody>
+        <tr><td>Secondary progressions to the angles</td><td class="what">+2.97 on 22 charts</td><td class="what">−0.26 on 48</td><td>Gone</td></tr>
+        <tr><td>Time lords: profections, firdaria, releasing</td><td class="what">+2.44 on 48 charts</td><td class="what">−0.33 on 83</td><td>Gone</td></tr>
+        <tr><td>Planets on the angles of the sidereal lunar return, minute-exact records</td><td class="what">+2.90 on 25 charts</td><td class="what">+0.43 on 112</td><td>Gone</td></tr>
+        <tr><td>Transits and eclipses to the angles, people born outside the US</td><td class="what">−3.46 on 51 charts</td><td class="what">−1.58 on 112</td><td>Faded, did not pass</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The fourth lead ran the other way round: at the recorded time, transits to the angles fell on the events <em>less</em> often than at wrong times. On new charts it kept its direction at about a third of the size and missed its pass mark of −2.33. Even at that size the recorded time would beat 45% of wrong times where chance gives 50%. To pick a birth time on so slight a lean would take well over a thousand dated events for one person.</p>
+</section>
+
+<section aria-labelledby="means">
+  <h2 id="means">What this shows, and what it does not</h2>
+  <h3>What it shows</h3>
+  <ul>
+    <li>Applied by rule, as coded here, the techniques do not point to the recorded birth time in these lives. The software cannot rectify a chart, and we do not claim that it can.</li>
+    <li>The outcome does not hang on one house system, zodiac, key or orb. We varied all of these.</li>
+    <li>The test was sensitive enough. A weak planted effect showed up clearly.</li>
+  </ul>
+  <h3>What it does not show</h3>
+  <ul>
+    <li><strong>That an astrologer cannot rectify.</strong> Judgement, synthesis, an interview with the person and the choice of events are not in the software. The blind challenge below tests exactly this.</li>
+    <li><strong>Anything about techniques we have not tested.</strong> Among them: Fagan's progressed sidereal solar return, the cuspal sub-lords of Krishnamurti's system, midpoints and the Hamburg school, harmonic charts, tertiary and minor progressions, tropical lunar returns, the age point.</li>
+    <li><strong>That our table of meanings is the right one.</strong> Which planets and houses signify which event is one catalogue among several. The tests without meanings gave the same picture.</li>
+    <li><strong>How private lives would score.</strong> These are public figures. Their biographies are rich in career events and thin in private ones, and a published date can be wrong.</li>
+    <li><strong>What a longer list of events would do.</strong> We had 12 to 15 per person.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="next">
+  <h2 id="next">What happens next</h2>
+  <ul>
+    <li><strong>The blind challenge.</strong> Working astrologers receive ten anonymised cases: a birth date, a place, a four-hour window and 12 to 15 dated events. They rectify with their own methods, and their answers are scored against the birth records by rules fixed beforehand. The page <a href="https://phi-blog-amber.vercel.app/rectification-challenge/">How the challenge works</a> has the details.</li>
+    <li><strong>Your rule.</strong> If there is a rule you trust, tell us exactly what it is: the technique, the orbs, the events it should mark. We will test it in the same way and report the result whichever way it falls.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>Birth times: Astro-Databank and astrotheme, Rodden rating AA only. Events: published biographies, compiled without knowledge of the birth times. Positions: Swiss Ephemeris. Every score on this page compares the recorded birth time with 120 other times of the same day.</p>
+</footer>
+
+</main>
+<script>
+  // hover and keyboard-focus tooltip for the chart marks
+  (function () {
+    var viz = document.getElementById('viz'), tip = document.getElementById('tip');
+    if (!viz || !tip) return;
+    function show(mark) {
+      tip.textContent = mark.getAttribute('data-tip');
+      var b = viz.getBoundingClientRect(), m = mark.getBoundingClientRect();
+      tip.classList.add('on');
+      var left = m.left - b.left + m.width / 2 - tip.offsetWidth / 2;
+      left = Math.max(8, Math.min(left, b.width - tip.offsetWidth - 8));
+      tip.style.left = left + 'px';
+      tip.style.top = (m.top - b.top - tip.offsetHeight - 8) + 'px';
+    }
+    function hide() { tip.classList.remove('on'); }
+    viz.querySelectorAll('.mark').forEach(function (mark) {
+      mark.setAttribute('role', 'img');
+      mark.setAttribute('aria-label', mark.getAttribute('data-tip'));
+      mark.addEventListener('pointerenter', function () { show(mark); });
+      mark.addEventListener('pointerleave', hide);
+      mark.addEventListener('focus', function () { show(mark); });
+      mark.addEventListener('blur', hide);
+    });
+  })();
+</script>
+</body>
+</html>
